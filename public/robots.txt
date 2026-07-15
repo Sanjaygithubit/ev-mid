@@ -1,0 +1,12 @@
+User-agent: *
+Allow: /
+
+# Disallow admin or private pages (if any)
+Disallow: /private/
+Disallow: /api/
+
+# Sitemap location
+Sitemap: https://omevmotors.com/sitemap.xml
+
+# Crawl delay (optional)
+Crawl-delay: 0
