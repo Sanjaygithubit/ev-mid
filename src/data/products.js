@@ -130,7 +130,7 @@ const products = [
   },
 
   { id: 22, name: "Lithium LFP Charger 48V/60V 18A/20A", category: "EV Rickshaw", sub: "Charger",
-    
+    image:"/products/li charger.jpg",
     description: "Fast charging solution for lithium batteries.",
     specs: "18A / 20A"
   },
@@ -164,10 +164,11 @@ const products = [
   },
 
   { id: 27, name: "Okinawa Hub Motor", category: "EV Bike Spare Parts", sub: "Motor",
+    image:"/products/okinawa.jpg",
     description: "Compatible motor for Okinawa EV models.",
     specs: "Brand: Okinawa"
   },
-
+  
   { id: 28, name: "Optima Hub Motor", category: "EV Bike Spare Parts", sub: "Motor",
     image:"/products/Screenshot (166).png",
     description: "Reliable motor for Hero Optima EV.",
@@ -175,6 +176,7 @@ const products = [
   },
 
   { id: 29, name: "Controller 48V/60V/72V (35A–45A)", category: "EV Bike Spare Parts", sub: "Controller",
+    image:"/products/Controller 48V.jpg",
     description: "Multi-voltage controller for EV systems.",
     specs: "Current: 35A–45A"
   },
@@ -192,26 +194,31 @@ const products = [
   },
 
   { id: 32, name: "Brake Shoe 110mm / 130mm", category: "EV Bike Spare Parts", sub: "Brake",
+    image:"/products/brake-shoe-110mm.png",
     description: "Durable brake shoe for safe braking.",
     specs: "Sizes: 110mm / 130mm"
   },
 
   { id: 33, name: "Brake Drum 110mm / 130mm", category: "EV Bike Spare Parts", sub: "Brake",
+    image:"/products/brake-drum.jpg",
     description: "Strong brake drum for efficient braking.",
     specs: "Sizes: 110mm / 130mm"
   },
 
   { id: 34, name: "Disc Pad", category: "EV Bike Spare Parts", sub: "Brake",
+    image:"/products/disc-pad.jpg",
     description: "High-quality disc pad for braking system.",
     specs: "Long life material"
   },
 
   { id: 35, name: "Tablet Display 48V/72V", category: "EV Bike Spare Parts", sub: "Display",
+    image:"/products/tablet-display.jpg",
     description: "Digital display showing speed, battery, and stats.",
     specs: "Voltage: 48V / 72V"
   },
 
   { id: 36, name: "Optima Display", category: "EV Bike Spare Parts", sub: "Display",
+    image:"/products/hero-optima-electric-scooter-speedometer-instrument-48-72-lcd-display.jpg",
     description: "Display unit for Optima EV models.",
     specs: "Brand compatible"
   },
@@ -227,6 +234,7 @@ const products = [
   },
 
   { id: 38, name: "24V 250W Hub Motor Kit", category: "EV Conversion Kit", sub: "Bicycle Kit",
+    image:"/products/24v-250w-hub-motor-kit.jpg",
     description: "Lightweight conversion kit for bicycles.",
     specs: "24V | 250W"
   },
@@ -239,16 +247,19 @@ const products = [
   },
 
   { id: 40, name: "10 Inch Hub Motor Kit (Drum / Disc)", category: "EV Conversion Kit", sub: "Scooter Kit",
+    image:"/products/10 Inch Hub Motor Kit.jpg",
     description: "Scooter conversion kit with hub motor.",
     specs: "Drum / Disc Brake"
   },
 
   { id: 41, name: "12 Inch Hub Motor Kit", category: "EV Conversion Kit", sub: "Scooter Kit",
+    image:"/products/12-inch-motor.jpg",
     description: "High-performance scooter conversion kit.",
     specs: "12 inch motor"
   },
 
   { id: 42, name: "18 Inch Hub Motor Kit", category: "EV Conversion Kit", sub: "Bike Kit",
+    image:"/products/18in.jpg",
     description: "Conversion kit for motorcycles.",
     specs: "18 inch wheel"
   },
@@ -270,7 +281,7 @@ const products = [
   },
 
   { id: 45, name: "Lead Acid Battery 12V (28Ah–36Ah)", category: "EV Batteries", sub: "Lead Acid",
-    image:"/products/Screenshot (167).jpg",
+    image:"/products/lead-acid-battery-12v-28ah.jpg",
     description: "Budget-friendly lead acid battery.",
     specs: "28Ah–36Ah"
   },
@@ -287,7 +298,7 @@ const products = [
 
   {
      id: 47, name: "Lead Acid Charger 48V/60V (3A–4A)", category: "EV Charger", sub: "Lead Acid Charger",
-  
+  image:"/products/leadcharger.jpg",
     description: "Standard charger for lead acid batteries.",
     specs: "3A–4A"
   }
