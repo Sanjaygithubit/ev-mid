@@ -2,6 +2,7 @@ import { NavLink, Link } from "react-router-dom";
 import { useState, useEffect, useRef, memo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { SITE_CONFIG, NAV_CATEGORIES } from "../config/site";
+import logo from "../assets/logo.png";
 
 const NavbarComponent = () => {
   const [open, setOpen] = useState(false);
@@ -56,8 +57,12 @@ const NavbarComponent = () => {
       <nav className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
 
         {/* LOGO */}
-        <NavLink to="/" className="text-xl font-bold text-white tracking-wide">
-          EV<span className="text-primary">Parts</span>
+        <NavLink to="/" className="flex items-center">
+          <img 
+            src={logo} 
+            alt="EV Parts Logo" 
+            className="h-12 w-auto object-contain"
+          />
         </NavLink>
 
         {/* ================= DESKTOP MENU ================= */}

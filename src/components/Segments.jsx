@@ -113,6 +113,7 @@ export default function Segments() {
               style={{
                 backgroundImage: `url(${segments[active].image})`
               }}
+              loading="lazy"
             />
 
             {/* Gradient Overlay for better text readability */}

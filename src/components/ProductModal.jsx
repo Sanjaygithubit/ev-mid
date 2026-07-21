@@ -1,8 +1,10 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 import { SITE_CONFIG } from "../config/site";
 
 export default function ProductModal({ product, onClose }) {
+  const navigate = useNavigate();
 
   /* 🔥 LOCK BODY SCROLL */
   useEffect(() => {
@@ -39,6 +41,11 @@ export default function ProductModal({ product, onClose }) {
   const whatsappUrl = SITE_CONFIG.social.whatsapp;
   const whatsappMessage = encodeURIComponent(
     `Hi, I am interested in ${product.name}. Please share details.`
+  );
+  
+  const emailSubject = encodeURIComponent(`Enquiry about ${product.name}`);
+  const emailBody = encodeURIComponent(
+    `Hi,\n\nI am interested in ${product.name}.\n\nPlease share more details including pricing and availability.\n\nProduct Specifications:\n${product.specs}\n\nThank you.`
   );
 
   return (
@@ -194,42 +201,45 @@ export default function ProductModal({ product, onClose }) {
             >
 
               {/* WHATSAPP */}
-              <a
-                href={`${whatsappUrl}?text=${whatsappMessage}`}
-                target="_blank"
-                rel="noreferrer"
-                className="
-                  flex-1
-                  bg-primary
-                  text-white
-                  text-center
-                  py-3
-                  rounded-2xl
-                  font-medium
-                  transition-all
-                  hover:scale-[1.01]
-                  hover:shadow-lg
-                "
-              >
-                WhatsApp Enquiry
-              </a>
+               <a
+                 href={`${whatsappUrl}?text=${whatsappMessage}`}
+                 target="_blank"
+                 rel="noreferrer"
+                 className="
+                   flex-1
+                   bg-primary
+                   text-white
+                   text-center
+                   py-3
+                   rounded-2xl
+                   font-medium
+                   transition-all
+                   hover:scale-[1.01]
+                   hover:shadow-lg
+                 "
+               >
+                 WhatsApp Enquiry
+               </a>
 
-              {/* ENQUIRY */}
-              <a
-                href={`mailto:info@omevmotors.com?subject=Enquiry about ${encodeURIComponent(product.name)}&body=Hi, I am interested in ${encodeURIComponent(product.name)}. Please share details.`}
-                className="
-                  flex-1
-                  border border-gray-300
-                  py-3
-                  rounded-2xl
-                  font-medium
-                  transition-all
-                  hover:bg-gray-100
-                  text-center
-                "
-              >
-                Submit Enquiry
-              </a>
+               {/* ENQUIRY */}
+               <button
+                 onClick={() => {
+                   onClose();
+                   navigate(`/contact?product=${encodeURIComponent(product.name)}`);
+                 }}
+                 className="
+                   flex-1
+                   border border-gray-300
+                   py-3
+                   rounded-2xl
+                   font-medium
+                   transition-all
+                   hover:bg-gray-100
+                   text-center
+                 "
+               >
+                 Submit Enquiry
+               </button>
 
             </div>
 

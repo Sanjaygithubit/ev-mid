@@ -53,18 +53,19 @@ export default function WhyChooseUs() {
     justify-center
   "
 >
- <img
-  src={whyImg}
-  alt="Why choose us"
-  className="
-    w-full
-    max-w-[600px]
-    aspect-[3/2]
-    object-cover
-    rounded-2xl
-    shadow-xl
-  "
-/>
+  <img
+   src={whyImg}
+   alt="Why choose us"
+   loading="lazy"
+   className="
+     w-full
+     max-w-[600px]
+     aspect-[3/2]
+     object-cover
+     rounded-2xl
+     shadow-xl
+   "
+  />
 </motion.div>
 
 

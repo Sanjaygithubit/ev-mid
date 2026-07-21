@@ -1,5 +1,7 @@
 import { motion } from "framer-motion";
+import { useState } from "react";
 import { SITE_CONFIG } from "../config/site";
+import emailjs from "@emailjs/browser";
 import heroBg from "../assets/hero.jpg";
 
 /* LINE ANIMATION */
@@ -30,6 +32,8 @@ const fadeItem = {
 
 export default function Hero() {
   const whatsappUrl = SITE_CONFIG.social.whatsapp;
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitStatus, setSubmitStatus] = useState({ type: '', message: '' });
 
   return (
     <section className="relative min-h-screen flex items-center overflow-hidden">
@@ -40,6 +44,8 @@ export default function Hero() {
         style={{
           backgroundImage: `url(${heroBg})`
         }}
+        loading="eager"
+        fetchPriority="high"
       />
 
       {/* PREMIUM OVERLAY */}
@@ -193,17 +199,43 @@ export default function Hero() {
     Get Expert Callback
   </h3>
 
-  <form onSubmit={(e) => {
+  <form onSubmit={async (e) => {
     e.preventDefault();
+    setIsSubmitting(true);
+    setSubmitStatus({ type: '', message: '' });
+    
     const formData = new FormData(e.target);
     const name = formData.get('name');
     const phone = formData.get('phone');
     const requirement = formData.get('requirement');
-    const subject = encodeURIComponent(`New Enquiry from ${name}`);
-    const body = encodeURIComponent(
-      `Name: ${name}\nPhone: ${phone}\n\nRequirement:\n${requirement}`
-    );
-    window.location.href = `mailto:info@omevmotors.com?subject=${subject}&body=${body}`;
+    
+    try {
+      await emailjs.send(
+        SITE_CONFIG.emailjs.serviceId,
+        SITE_CONFIG.emailjs.templateId,
+        {
+          from_name: name,
+          from_email: SITE_CONFIG.contact.email[0],
+          phone: phone,
+          message: requirement,
+          to_email: SITE_CONFIG.contact.email[0]
+        },
+        SITE_CONFIG.emailjs.publicKey
+      );
+      
+      setSubmitStatus({ 
+        type: 'success', 
+        message: 'Thank you! We will get back to you soon.' 
+      });
+      e.target.reset();
+    } catch (error) {
+      setSubmitStatus({ 
+        type: 'error', 
+        message: 'Sorry, there was an error. Please try again or contact us on WhatsApp.' 
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   }}>
     <input
       name="name"
@@ -273,6 +305,7 @@ export default function Hero() {
 
     <button
       type="submit"
+      disabled={isSubmitting}
       className="
         mt-6
         w-full
@@ -289,10 +322,23 @@ export default function Hero() {
         hover:scale-[1.02]
         hover:shadow-lg
         text-center
+        disabled:opacity-50
+        disabled:cursor-not-allowed
       "
     >
-      Submit
+      {isSubmitting ? 'Sending...' : 'Submit'}
     </button>
+    
+    {/* Status Messages */}
+    {submitStatus.message && (
+      <div className={`mt-4 p-3 rounded-xl text-sm ${
+        submitStatus.type === 'success' 
+          ? 'bg-green-500/20 text-green-100 border border-green-400/30' 
+          : 'bg-red-500/20 text-red-100 border border-red-400/30'
+      }`}>
+        {submitStatus.message}
+      </div>
+    )}
   </form>
 </motion.div>
       </div>

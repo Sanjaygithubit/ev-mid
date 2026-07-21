@@ -1,6 +1,9 @@
 import { Helmet } from "react-helmet-async";
 import { motion } from "framer-motion";
+import { useState, useEffect } from "react";
+import { useSearchParams } from "react-router-dom";
 import { SITE_CONFIG } from "../config/site";
+import emailjs from "@emailjs/browser";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 40 },
@@ -18,7 +21,18 @@ const IconBox = ({ children }) => (
 );
 
 export default function Contact() {
-  const { contact, social, googleMaps } = SITE_CONFIG;
+  const { contact, social, googleMaps, emailjs: emailjsConfig } = SITE_CONFIG;
+  const [searchParams] = useSearchParams();
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitStatus, setSubmitStatus] = useState({ type: '', message: '' });
+  const [messageValue, setMessageValue] = useState('');
+  
+  useEffect(() => {
+    const product = searchParams.get('product');
+    if (product) {
+      setMessageValue(`I am interested in ${product}. Please share more details including pricing and availability.`);
+    }
+  }, [searchParams]);
 
   return (
     <>
@@ -136,18 +150,44 @@ export default function Contact() {
           >
             <h3 className="text-xl font-semibold mb-6">Get Expert CallBack</h3>
 
-            <form className="space-y-5" onSubmit={(e) => {
+            <form className="space-y-5" onSubmit={async (e) => {
               e.preventDefault();
+              setIsSubmitting(true);
+              setSubmitStatus({ type: '', message: '' });
+              
               const formData = new FormData(e.target);
               const name = formData.get('name');
               const phone = formData.get('phone');
               const email = formData.get('email');
               const message = formData.get('message');
-              const subject = encodeURIComponent(`New Contact Form Submission from ${name}`);
-              const body = encodeURIComponent(
-                `Name: ${name}\nPhone: ${phone}\nEmail: ${email}\n\nMessage:\n${message}`
-              );
-              window.location.href = `mailto:info@omevmotors.com?subject=${subject}&body=${body}`;
+              
+              try {
+                await emailjs.send(
+                  emailjsConfig.serviceId,
+                  emailjsConfig.templateId,
+                  {
+                    from_name: name,
+                    from_email: email,
+                    phone: phone,
+                    message: message,
+                    to_email: contact.email[0]
+                  },
+                  emailjsConfig.publicKey
+                );
+                
+                setSubmitStatus({ 
+                  type: 'success', 
+                  message: 'Thank you! Your message has been sent successfully. We will get back to you soon.' 
+                });
+                e.target.reset();
+              } catch (error) {
+                setSubmitStatus({ 
+                  type: 'error', 
+                  message: 'Sorry, there was an error sending your message. Please try again or contact us directly.' 
+                });
+              } finally {
+                setIsSubmitting(false);
+              }
             }}>
               <input 
                 name="name"
@@ -173,6 +213,8 @@ export default function Contact() {
               <textarea
                 name="message"
                 rows="4"
+                value={messageValue}
+                onChange={(e) => setMessageValue(e.target.value)}
                 className="w-full border rounded-xl px-4 py-3"
                 placeholder="Tell us about your requirement..."
                 required
@@ -181,6 +223,7 @@ export default function Contact() {
               {/* SUBMIT CTA — SWEEP */}
               <button
                 type="submit"
+                disabled={isSubmitting}
                 className="
                   relative overflow-hidden
                   w-full
@@ -190,12 +233,24 @@ export default function Contact() {
                   after:bg-white/15 after:translate-x-[-100%]
                   hover:after:translate-x-0
                   after:transition after:duration-300
+                  disabled:opacity-50 disabled:cursor-not-allowed
                 "
               >
                 <span className="relative z-10">
-                  Send Message
+                  {isSubmitting ? 'Sending...' : 'Send Message'}
                 </span>
               </button>
+              
+              {/* Status Messages */}
+              {submitStatus.message && (
+                <div className={`p-4 rounded-xl ${
+                  submitStatus.type === 'success' 
+                    ? 'bg-green-50 text-green-700 border border-green-200' 
+                    : 'bg-red-50 text-red-700 border border-red-200'
+                }`}>
+                  {submitStatus.message}
+                </div>
+              )}
             </form>
           </motion.div>
         </div>

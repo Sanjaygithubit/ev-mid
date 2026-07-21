@@ -6,8 +6,8 @@ export const SITE_CONFIG = {
   
   // Contact Information
   contact: {
-    phone: ["+91 7397 711 169"],
-    email: ["info@omevmotors.com", "sales@omevmotors.com"],
+    phone: ["+91 8778316745"],
+    email: ["omevmotors@gmail.com"],
     address: {
       street: "Ground Floor 10, VasukiNagar 1st, Street",
       area: "Kodungaiyur",
@@ -24,13 +24,13 @@ export const SITE_CONFIG = {
   
   // WhatsApp Configuration
   whatsapp: {
-    phone: "917397711169",
+    phone: "918778316745",
     defaultMessage: "Hi, I am interested in EV spare parts. Please share details."
   },
   
   // Social Media
   social: {
-    whatsapp: "https://wa.me/917397711169",
+    whatsapp: "https://wa.me/918778316745",
     // Add other social links as needed
   },
   
@@ -41,7 +41,14 @@ export const SITE_CONFIG = {
   },
   
   // Google Maps
-  googleMaps: "https://maps.google.com/maps?q=Om+EV+Motors,Kodungaiyur,Chennai,600118&output=embed"
+  googleMaps: "https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3885.501363841069!2d80.25190607507919!3d13.130744187199507!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMTPCsDA3JzUwLjciTiA4MMKwMTUnMTYuMSJF!5e0!3m2!1sen!2sin!4v1784637558689!5m2!1sen!2sin",
+  
+  // EmailJS Configuration
+  emailjs: {
+    serviceId: "service_o1w4i8c",
+    templateId: "template_wz0nmqa",
+    publicKey: "syl3cQj7PExk4dDdg"
+  }
 };
 
 // Product Categories
